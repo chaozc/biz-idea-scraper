@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f0f0f;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 2rem;
+}
+
+/* Form */
+form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+input[type="url"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 1rem;
+}
+
+select {
+    padding: 0.75rem 0.5rem;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+input[type="url"]:focus {
+    outline: none;
+    border-color: #4a9eff;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    background: #4a9eff;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button:hover {
+    background: #3a8eef;
+}
+
+button:disabled {
+    background: #333;
+    color: #888;
+    cursor: wait;
+}
+
+.hint {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Error */
+.error {
+    background: #2a1515;
+    border: 1px solid #5a2020;
+    color: #ff6b6b;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+/* Results page */
+.back-link {
+    color: #4a9eff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.meta {
+    display: flex;
+    gap: 1rem;
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.meta span {
+    background: #1a1a1a;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+}
+
+.thread-summary {
+    background: #1a1a1a;
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+    border-left: 3px solid #4a9eff;
+}
+
+.no-ideas {
+    text-align: center;
+    color: #888;
+    padding: 3rem 1rem;
+    font-size: 1.1rem;
+}
+
+/* Idea cards */
+.idea-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.idea-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.idea-header h2 {
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.hotness {
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.hotness-low {
+    background: #1a2a1a;
+    color: #4caf50;
+}
+
+.hotness-medium {
+    background: #2a2a1a;
+    color: #ff9800;
+}
+
+.hotness-high {
+    background: #2a1a1a;
+    color: #f44336;
+}
+
+.idea-summary {
+    color: #bbb;
+    margin-bottom: 1rem;
+}
+
+.idea-section {
+    margin-bottom: 1rem;
+}
+
+.idea-section h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+    margin-bottom: 0.4rem;
+}
+
+.idea-section ul {
+    padding-left: 1.25rem;
+}
+
+.idea-section li {
+    margin-bottom: 0.25rem;
+}
+
+/* Conversation snippets */
+.snippet {
+    margin-bottom: 0.75rem;
+}
+
+blockquote {
+    border-left: 2px solid #333;
+    padding: 0.4rem 0 0.4rem 0.75rem;
+    margin: 0.3rem 0;
+    color: #aaa;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.comment-link {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: #4a9eff;
+    text-decoration: none;
+    margin-left: 0.4rem;
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem 0 1rem;
+}
+
+.footer a {
+    color: #4a9eff;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    form {
+        flex-direction: column;
+    }
+    .idea-header {
+        flex-direction: column;
+    }
+}

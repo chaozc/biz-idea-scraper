@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Biz Idea Scraper</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">&larr; Analyze another thread</a>
+
+        <h1>{{ title }}</h1>
+
+        <div class="meta">
+            <span>r/{{ subreddit }}</span>
+            <span>Analyzed {{ num_comments }} of {{ total_comments }} comments</span>
+            <span>{{ result.ideas | length }} idea{{ "s" if result.ideas | length != 1 }} found</span>
+        </div>
+
+        <div class="thread-summary">
+            {{ result.thread_summary }}
+        </div>
+
+        {% if not result.ideas %}
+        <div class="no-ideas">No clear business ideas were identified in this thread.</div>
+        {% endif %}
+
+        {% for idea in result.ideas %}
+        <div class="idea-card">
+            <div class="idea-header">
+                <h2>{{ idea.title }}</h2>
+                <span class="hotness hotness-{{ idea.hotness | lower }}">
+                    {{ idea.hotness }} &middot; {{ idea.comment_count }} comment{{ "s" if idea.comment_count != 1 }}
+                </span>
+            </div>
+
+            <p class="idea-summary">{{ idea.summary }}</p>
+
+            <div class="idea-section">
+                <h3>Target User</h3>
+                <p>{{ idea.target_user }}</p>
+            </div>
+
+            <div class="idea-section">
+                <h3>Problems</h3>
+                <ul>
+                    {% for problem in idea.problems %}
+                    <li>{{ problem }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="idea-section">
+                <h3>Potential Solutions</h3>
+                <ul>
+                    {% for solution in idea.solutions %}
+                    <li>{{ solution }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="idea-section">
+                <h3>What People Are Saying</h3>
+                {% for snippet in idea.snippets %}
+                <div class="snippet">
+                    <blockquote>
+                        {{ snippet.quote }}
+                        {% if snippet.comment_id and snippet.comment_id in comment_links %}
+                        <a href="{{ comment_links[snippet.comment_id] }}" target="_blank" class="comment-link">source</a>
+                        {% endif %}
+                    </blockquote>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="footer">
+            <a href="{{ url }}" target="_blank">View original on Reddit &rarr;</a>
+        </div>
+    </div>
+</body>
+</html>

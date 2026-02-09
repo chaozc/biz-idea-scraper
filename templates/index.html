@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz Idea Scraper</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Biz Idea Scraper</h1>
+        <p class="subtitle">Paste a Reddit thread URL to extract business ideas from the conversation.</p>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/scrape" method="post" id="scrape-form">
+            <input
+                type="url"
+                name="url"
+                placeholder="https://www.reddit.com/r/startups or .../comments/..."
+                required
+                autofocus
+            >
+            <select name="timeframe" id="timeframe-select">
+                <option value="all">All time</option>
+                <option value="year">Past year</option>
+                <option value="month" selected>Past month</option>
+                <option value="week">Past week</option>
+                <option value="day">Past 24 hours</option>
+            </select>
+            <button type="submit" id="submit-btn">Analyze</button>
+        </form>
+        <p class="hint">Paste a subreddit URL or a specific thread URL. Timeframe applies to subreddit scraping only.</p>
+    </div>
+
+    <script>
+        document.getElementById('scrape-form').addEventListener('submit', function() {
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Analyzing... (this may take 15-30s)';
+        });
+    </script>
+</body>
+</html>
